@@ -228,9 +228,9 @@ The Vitest suite covers:
 
 ## ☁️ Deploy to Render (Free Tier)
 
-**Live game:** https://pragmatic-bomberman.onrender.com  
+**Live game (Singapore region):** https://pragmatic-bomberman-sg.onrender.com  
 **GitHub repository:** https://github.com/pragmatic-vibe/bomberman  
-**Render dashboard:** https://dashboard.render.com/web/srv-dcg162i9lscs73afo0v0
+**Render dashboard:** https://dashboard.render.com/web/srv-dcg1a6vlot8c73d1b3kg
 
 Everything needed is committed in the repo root, including [`render.yaml`](./render.yaml):
 
@@ -261,7 +261,7 @@ git push
 If a push does not trigger a Render build automatically (for example, before Render's GitHub webhook is installed on the repository), trigger the deploy manually from the dashboard or with the Render CLI:
 
 ```bash
-render deploys create srv-dcg162i9lscs73afo0v0 --confirm --wait
+render deploys create srv-dcg1a6vlot8c73d1b3kg --confirm --wait
 ```
 
 A deploy rebuilds with `pnpm install --frozen-lockfile=false && pnpm build` and restarts with `pnpm start`.
@@ -276,9 +276,9 @@ If you ever need to recreate the stack from scratch:
 
 The deployed service has:
 
-- **URL:** https://pragmatic-bomberman.onrender.com
+- **URL:** https://pragmatic-bomberman-sg.onrender.com
 - **Health check:** `/health`
-- **Plan:** Free · **Region:** Oregon · **Runtime:** Node
+- **Plan:** Free · **Region:** Singapore · **Runtime:** Node
 
 - Render runs `pnpm install --frozen-lockfile=false && pnpm build` and starts `pnpm start`.
 - Render injects `PORT`; the Node server listens on it and binds `0.0.0.0`.
