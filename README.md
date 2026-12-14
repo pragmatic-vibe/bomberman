@@ -248,9 +248,9 @@ services:
         value: production
 ```
 
-### 1. GitHub & auto-deploy
+### 1. GitHub & redeploying
 
-The code is already pushed to [`pragmatic-vibe/bomberman`](https://github.com/pragmatic-vibe/bomberman) on `main`. The Render web service `pragmatic-bomberman` is connected to that repo with **auto-deploy on every push** to `main`:
+The code is already pushed to [`pragmatic-vibe/bomberman`](https://github.com/pragmatic-vibe/bomberman) on `main`. The Render web service `pragmatic-bomberman` is connected to that repo (auto-deploy is enabled on the service):
 
 ```bash
 git add .
@@ -258,7 +258,13 @@ git commit -m "your change"
 git push
 ```
 
-Render then rebuilds with `pnpm install --frozen-lockfile=false && pnpm build` and restarts with `pnpm start`.
+If a push does not trigger a Render build automatically (for example, before Render's GitHub webhook is installed on the repository), trigger the deploy manually from the dashboard or with the Render CLI:
+
+```bash
+render deploys create srv-dcg162i9lscs73afo0v0 --confirm --wait
+```
+
+A deploy rebuilds with `pnpm install --frozen-lockfile=false && pnpm build` and restarts with `pnpm start`.
 
 ### 2. Deploying fresh from `render.yaml` (Blueprint)
 
