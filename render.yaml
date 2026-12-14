@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: pragmatic-bomberman
+    runtime: node
+    plan: free
+    buildCommand: pnpm install --frozen-lockfile=false && pnpm build
+    startCommand: pnpm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production

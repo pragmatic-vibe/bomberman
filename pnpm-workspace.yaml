@@ -1,0 +1,10 @@
+# Single-package workspace file. The `packages` list keeps older pnpm 9
+# releases happy, while allowBuilds / onlyBuiltDependencies approve esbuild's
+# postinstall binary check on pnpm 10.26+ and pnpm 12+ respectively.
+packages:
+  - '.'
+
+allowBuilds:
+  esbuild: true
+onlyBuiltDependencies:
+  - esbuild
