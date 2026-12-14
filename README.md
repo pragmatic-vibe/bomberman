@@ -226,9 +226,13 @@ The Vitest suite covers:
 
 ---
 
-## ☁️ Deploy to Render (Free Tier, 2 Clicks)
+## ☁️ Deploy to Render (Free Tier)
 
-Everything needed is already committed in the repo root, including [`render.yaml`](./render.yaml):
+**Live game:** https://pragmatic-bomberman.onrender.com  
+**GitHub repository:** https://github.com/pragmatic-vibe/bomberman  
+**Render dashboard:** https://dashboard.render.com/web/srv-dcg162i9lscs73afo0v0
+
+Everything needed is committed in the repo root, including [`render.yaml`](./render.yaml):
 
 ```yaml
 services:
@@ -244,24 +248,31 @@ services:
         value: production
 ```
 
-### 1. Push to GitHub
+### 1. GitHub & auto-deploy
 
-This workspace is already initialized as a git repository on `main` with an initial commit (no remote is configured yet). Create the GitHub repo and push:
+The code is already pushed to [`pragmatic-vibe/bomberman`](https://github.com/pragmatic-vibe/bomberman) on `main`. The Render web service `pragmatic-bomberman` is connected to that repo with **auto-deploy on every push** to `main`:
 
 ```bash
-# Create a public repo named PragmaticVibe (or use your preferred name) and push:
-gh repo create PragmaticVibe --public --source=. --remote=origin --push
+git add .
+git commit -m "your change"
+git push
 ```
 
-*(Without GitHub CLI, create the repo in the GitHub UI, then run `git remote add origin <url> && git push -u origin main`.)*
+Render then rebuilds with `pnpm install --frozen-lockfile=false && pnpm build` and restarts with `pnpm start`.
 
-### 2. Deploy as a Render Blueprint
+### 2. Deploying fresh from `render.yaml` (Blueprint)
+
+If you ever need to recreate the stack from scratch:
 
 1. Go to **https://dashboard.render.com** → **New +** → **Blueprint**.
-2. Connect your GitHub account and select the **PragmaticVibe** repository.
+2. Connect GitHub and select **pragmatic-vibe/bomberman**.
 3. Render detects `render.yaml`. Click **Apply / Deploy**.
 
-That's it:
+The deployed service has:
+
+- **URL:** https://pragmatic-bomberman.onrender.com
+- **Health check:** `/health`
+- **Plan:** Free · **Region:** Oregon · **Runtime:** Node
 
 - Render runs `pnpm install --frozen-lockfile=false && pnpm build` and starts `pnpm start`.
 - Render injects `PORT`; the Node server listens on it and binds `0.0.0.0`.
